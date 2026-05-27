@@ -1,0 +1,29 @@
+# Папки сборки
+bin/
+obj/
+Debug/
+Release/
+
+# Файлы Visual Studio
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# Файлы отладки
+*.pdb
+*.ilk
+
+# Папки пакетов
+packages/
+
+# Результаты тестов
+TestResults/
+
+# Временные файлы
+*.tmp
+*.temp
+*~
+
+# Файлы конфигурации с паролями
+appsettings.Development.json

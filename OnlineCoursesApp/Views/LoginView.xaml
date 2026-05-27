@@ -1,0 +1,105 @@
+﻿<Page x:Class="OnlineCoursesApp.Views.LoginView"
+      Loaded="Page_Loaded"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Вход в систему"
+      Background="{StaticResource PrimaryBrush}">
+
+    <Grid>
+        <Image x:Name="TopLogoImage" Width="48" Height="48" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20"/>
+        <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="420">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Онлайн Курсы"
+                       Style="{StaticResource PageTitleStyle}"
+                       Grid.Row="0" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Вход в систему"
+                       FontSize="20"
+                       Foreground="{StaticResource TextLightBrush}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,30"
+                       Grid.Row="1"/>
+
+            <TextBlock Text="Email"
+                       Foreground="{StaticResource TextLightBrush}"
+                       FontSize="14"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6"
+                       Grid.Row="2"/>
+
+            <Grid Grid.Row="3" Margin="0,0,0,16">
+                <TextBox x:Name="EmailBox"
+                         Style="{StaticResource TextBoxStyle}"
+                         GotFocus="EmailBox_GotFocus"
+                         LostFocus="EmailBox_LostFocus"
+                         TextChanged="EmailBox_TextChanged"/>
+                <TextBlock x:Name="EmailPlaceholder"
+                           Text="example@mail.com"
+                           Foreground="#999999"
+                           FontSize="14"
+                           VerticalAlignment="Center"
+                           Margin="12,0,0,0"
+                           IsHitTestVisible="False"
+                           Visibility="Visible"/>
+            </Grid>
+
+            <TextBlock Text="Пароль"
+                       Foreground="{StaticResource TextLightBrush}"
+                       FontSize="14"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6"
+                       Grid.Row="4"/>
+
+            <Grid Grid.Row="5" Margin="0,0,0,24">
+                <PasswordBox x:Name="PasswordBox"
+                             Style="{StaticResource PasswordBoxStyle}"
+                             GotFocus="PasswordBox_GotFocus"
+                             LostFocus="PasswordBox_LostFocus"
+                             PasswordChanged="PasswordBox_PasswordChanged"/>
+                <TextBlock x:Name="PasswordPlaceholder"
+                           Text="Введите пароль"
+                           Foreground="#999999"
+                           FontSize="14"
+                           VerticalAlignment="Center"
+                           Margin="12,0,0,0"
+                           IsHitTestVisible="False"
+                           Visibility="Visible"/>
+            </Grid>
+
+            <Button Content="Войти"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Click="Login_Click"
+                    Margin="0,0,0,16"
+                    Grid.Row="6"/>
+
+            <TextBlock Text="Нет аккаунта? Зарегистрироваться"
+                       Foreground="{StaticResource TextLightBrush}"
+                       HorizontalAlignment="Center"
+                       Cursor="Hand"
+                       MouseLeftButtonDown="Register_Click"
+                       TextDecorations="Underline"
+                       FontSize="13"
+                       Grid.Row="7"/>
+
+            <TextBlock x:Name="ErrorText"
+                       Foreground="#FF6B6B"
+                       HorizontalAlignment="Center"
+                       Margin="0,12,0,0"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       Visibility="Collapsed"
+                       Grid.Row="8"/>
+        </Grid>
+    </Grid>
+</Page>

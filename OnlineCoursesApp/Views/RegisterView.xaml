@@ -1,0 +1,147 @@
+﻿<Page x:Class="OnlineCoursesApp.Views.RegisterView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Регистрация"
+      Background="{StaticResource PrimaryBrush}">
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="420" Margin="0,30">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Image x:Name="TopLogoImage" Width="64" Height="64" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20"/>
+                <TextBlock Text="Регистрация"
+                           Style="{StaticResource PageTitleStyle}"
+                           Grid.Row="0" HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Имя"
+                           Foreground="{StaticResource TextLightBrush}"
+                           FontSize="14" FontWeight="SemiBold"
+                           Margin="0,0,0,6"
+                           Grid.Row="1"/>
+                <Grid Grid.Row="2" Margin="0,0,0,16">
+                    <TextBox x:Name="NameBox"
+                             Style="{StaticResource TextBoxStyle}"
+                             GotFocus="NameBox_GotFocus"
+                             LostFocus="NameBox_LostFocus"
+                             TextChanged="NameBox_TextChanged"/>
+                    <TextBlock x:Name="NamePlaceholder"
+                               Text="Введите имя"
+                               Foreground="#999999" FontSize="14"
+                               VerticalAlignment="Center" Margin="12,0,0,0"
+                               IsHitTestVisible="False"/>
+                </Grid>
+                <TextBlock Text="Фамилия"
+                           Foreground="{StaticResource TextLightBrush}"
+                           FontSize="14" FontWeight="SemiBold"
+                           Margin="0,0,0,6"
+                           Grid.Row="3"/>
+                <Grid Grid.Row="4" Margin="0,0,0,16">
+                    <TextBox x:Name="SurnameBox"
+                             Style="{StaticResource TextBoxStyle}"
+                             GotFocus="SurnameBox_GotFocus"
+                             LostFocus="SurnameBox_LostFocus"
+                             TextChanged="SurnameBox_TextChanged"/>
+                    <TextBlock x:Name="SurnamePlaceholder"
+                               Text="Введите фамилию"
+                               Foreground="#999999" FontSize="14"
+                               VerticalAlignment="Center" Margin="12,0,0,0"
+                               IsHitTestVisible="False"/>
+                </Grid>
+
+                <TextBlock Text="Email"
+                           Foreground="{StaticResource TextLightBrush}"
+                           FontSize="14" FontWeight="SemiBold"
+                           Margin="0,0,0,6"
+                           Grid.Row="5"/>
+                <Grid Grid.Row="6" Margin="0,0,0,16">
+                    <TextBox x:Name="EmailBox"
+                             Style="{StaticResource TextBoxStyle}"
+                             GotFocus="EmailBox_GotFocus"
+                             LostFocus="EmailBox_LostFocus"
+                             TextChanged="EmailBox_TextChanged"/>
+                    <TextBlock x:Name="EmailPlaceholder"
+                               Text="example@mail.com"
+                               Foreground="#999999" FontSize="14"
+                               VerticalAlignment="Center" Margin="12,0,0,0"
+                               IsHitTestVisible="False"/>
+                </Grid>
+
+                <TextBlock Text="Пароль"
+                           Foreground="{StaticResource TextLightBrush}"
+                           FontSize="14" FontWeight="SemiBold"
+                           Margin="0,0,0,6"
+                           Grid.Row="7"/>
+                <Grid Grid.Row="8" Margin="0,0,0,16">
+                    <PasswordBox x:Name="PasswordBox"
+                                 Style="{StaticResource PasswordBoxStyle}"
+                                 GotFocus="PasswordBox_GotFocus"
+                                 LostFocus="PasswordBox_LostFocus"
+                                 PasswordChanged="PasswordBox_PasswordChanged"/>
+                    <TextBlock x:Name="PasswordPlaceholder"
+                               Text="Минимум 6 символов"
+                               Foreground="#999999" FontSize="14"
+                               VerticalAlignment="Center" Margin="12,0,0,0"
+                               IsHitTestVisible="False"/>
+                </Grid>
+
+                <TextBlock Text="Подтвердите пароль"
+                           Foreground="{StaticResource TextLightBrush}"
+                           FontSize="14" FontWeight="SemiBold"
+                           Margin="0,0,0,6"
+                           Grid.Row="9"/>
+                <Grid Grid.Row="10" Margin="0,0,0,24">
+                    <PasswordBox x:Name="ConfirmPasswordBox"
+                                 Style="{StaticResource PasswordBoxStyle}"
+                                 GotFocus="ConfirmPasswordBox_GotFocus"
+                                 LostFocus="ConfirmPasswordBox_LostFocus"
+                                 PasswordChanged="ConfirmPasswordBox_PasswordChanged"/>
+                    <TextBlock x:Name="ConfirmPasswordPlaceholder"
+                               Text="Повторите пароль"
+                               Foreground="#999999" FontSize="14"
+                               VerticalAlignment="Center" Margin="12,0,0,0"
+                               IsHitTestVisible="False"/>
+                </Grid>
+
+                <Button Content="Зарегистрироваться"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Click="Register_Click"
+                        Margin="0,0,0,16"
+                        Grid.Row="11"/>
+
+                <TextBlock Text="Уже есть аккаунт? Войти"
+                           Foreground="{StaticResource TextLightBrush}"
+                           HorizontalAlignment="Center"
+                           Cursor="Hand"
+                           MouseLeftButtonDown="Login_Click"
+                           TextDecorations="Underline"
+                           FontSize="13"
+                           Grid.Row="12"/>
+
+                <TextBlock x:Name="ErrorText"
+                           Foreground="#FF6B6B"
+                           HorizontalAlignment="Center"
+                           Margin="0,12,0,0"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Visibility="Collapsed"
+                           Grid.Row="13"/>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>
